@@ -1,0 +1,95 @@
+Public reference for job profiles, proof construction and protocol (ISC)
+https://github.com/pushsoftnow/blackwell_pearl_miner/tree/fd42725368988a4674278f2d8bfb3ea4f3cb4eb3
+
+ISC License
+
+Copyright (c) 2026 blackwell_pearl_miner contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+Pearl network reference for the protocol and verification rules (ISC)
+https://github.com/pearl-research-labs/pearl/tree/18ef9a0f796bba988ff2ce7220854aa8ae09af6f
+
+ISC License
+
+Copyright (c) 2025-2026 Pearl Research Labs
+Copyright (c) 2015-2016 The Decred developers
+
+Permission to use, copy, modify, and distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+Go standard library and runtime
+
+Copyright (c) 2009 The Go Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+
+Linux CUDA loader uses github.com/ebitengine/purego v0.8.3 (Apache-2.0)
+Copyright The Ebitengine Authors
+License included in LICENSE-purego.txt.
+
+External CUDA dependencies for PearlZero 1.5.4
+
+The following five third-party CUDA files are NOT included in the public
+source or binary archives. The compatible SM75 search image and layout
+planner originate from SRBMiner 3.9.8. The compatible SM86, SM89 and SM120
+search images originate from SRBMiner 3.9.0. Only use files you are
+authorized to use. Copyright and terms remain with the respective owners.
+The ISC notices above apply to the named references. No rights to third-party
+CUDA images are implied. The included helper images are compiled from the
+CUDA source in gpu/ and legacy/device/ in the source distribution.
+
+SM75 profile 49, external srb_c0-sm75-398.cubin
+SM75 SHA-256   a4f6b66e8261f5121d64fdda18f862dc7125c7fa90955cf67b49d0b095481207
+SM75 profile 49, external plan-sm75-398.cubin (14,679,840 bytes)
+Plan SHA-256   245a5ca895c75db175f876c99f23da23a26c04760c542a770c9612153df7ab10
+
+Profile 45, external sm86.cubin, sm89.cubin and sm120.cubin
+SM86 SHA-256   c638e7994451bebd138ef66781b2a5c936424df10760046878954f80189df86a
+SM89 SHA-256   a23c8505673dd75acb0ad869a4a0411615e24d8400ab76c43c3f9f46fa926861
+SM120 SHA-256  e8b8aa76a99250117718557aa4852df049a8f676af837739fe65e7b8099529ac
