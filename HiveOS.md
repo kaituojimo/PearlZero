@@ -2,9 +2,9 @@
 
 使用 HiveOS 的 Custom 矿工运行 Pearl（PRL），连接 Kryptex 的 PearlHash TLS 矿池。适用于 Linux x86-64 和 1 至 16 张兼容的 NVIDIA 显卡。需要 Bash、Python 3.7 或更高版本、可用的 NVIDIA 驱动和显卡温度传感器。
 
-**开发费为每卡总计算量的 0.5% 上限。** 导入模板不会自动同意收费。请先阅读下方规则，再手动填写确认参数。模板没有预填收款账户。请只选自己的公开 PRL 钱包，不要输入私钥、助记词、交易所登录密码。
+**开发费上限为每张卡总计算量的 0.5%。** 快捷版已预填费率确认参数。仅导入不会启动挖矿，应用快捷版即表示你同意[收费和停机规则](#5-收费和停机规则)。两版均默认直连 K 池，不含钱包地址或中转地址。请选自己的公开 PRL 钱包，不要输入私钥、助记词或密码。
 
-[复制飞行表 JSON](https://github.com/kaituojimo/PearlZero/blob/main/pearlzero-flight.json) · [查看纯文本 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight.json) · [下载专用包](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/pearlzero-1.5.5.tar.gz) · [下载 SHA-256](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/SHA256SUMS.txt)
+[快捷版 JSON（已预填 0.5% 开发费）](pearlzero-flight-quick.json) · [快捷版纯文本](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight-quick.json) · [手填版 JSON](pearlzero-flight.json) · [下载专用包](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/pearlzero-1.5.5.tar.gz) · [下载 SHA-256](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/SHA256SUMS.txt)
 
 ## 1. 准备工作
 
@@ -15,10 +15,11 @@
 ## 2. 导入飞行表
 
 1. 在 HiveOS 农场的 **Wallets** 里添加 `PRL` 钱包，填写自己的公开收款地址。
-2. 打开 [飞行表模板](https://github.com/kaituojimo/PearlZero/blob/main/pearlzero-flight.json)，用复制按钮复制整个 JSON。也可以打开 [Raw](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight.json) 后全选复制。
+2. 打开 [快捷版模板](pearlzero-flight-quick.json)，用复制按钮复制整个 JSON。也可以打开 [纯文本](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight-quick.json) 后全选复制。
 3. 在 **Flight Sheets** 里选 **Import from Clipboard**，导入后选择刚刚添加的 PRL 钱包。
-4. 打开 **Setup Miner Config**，核对下面的字段。若同意 0.5% 开发费，在 **Extra config arguments** 填写 `--accept-dev-fee=0.5`。这里的 0.5 表示百分之零点五，不带百分号。留空时不会开挖。
-5. 保存并应用到目标矿机。建议先试一台。不要让其他矿工同时使用这些显卡。
+4. 核对钱包、矿池和开发费，同意后保存并应用到目标矿机。HiveOS 会自动下载专用包。建议先试一台，不要让其他矿工同时使用这些显卡。
+
+快捷版的 **Extra config arguments** 已有 `--accept-dev-fee=0.5`，请勿重复添加。若使用 [手填版](pearlzero-flight.json) 或原安装包内的模板，此栏为空。同意费率后，在 **Setup Miner Config** 中手动填写一次。留空或重复填写都会阻止启动。
 
 ## 3. 手动填写
 
@@ -82,7 +83,7 @@ python3 -I -B -X utf8 ./launcher.py stats
 | 现象 | 排查方法 |
 | --- | --- |
 | `No pending start` | 查看更早的错误。排除故障后重新应用飞行表，不要循环手动执行 `h-run.sh` |
-| 提示未确认费率 | 核对 Extra config arguments 是否已填写同意参数。不同意时保持空白 |
+| 提示未确认费率 | 核对 Extra config arguments 中是否有且仅有一次 `--accept-dev-fee=0.5`。不同意时请勿应用飞行表 |
 | 校验失败 | 检查专用包的 SHA-256，重新下载对应版本，不要混用旧版文件 |
 | 安装时报矿工名错误 | 确认名称为小写 `pearlzero`，URL 末尾无查询参数，未使用普通 Linux 包 |
 | 统计为 0 或未显示 | 检查首次授权、温度、监控端口冲突及驱动，确认没有其他程序占用同一张卡 |

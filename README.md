@@ -4,23 +4,27 @@
 
 > **开发费（抽水）上限为每张卡总计算量的 0.5%。** 每完成 199 个用户计算单位，最多分配 1 个给开发者。离线自检和跑分不收费。实池测试和挖矿均需先同意费率，并通过独立的开发费矿池验证。仅在有权使用的设备上运行，挖矿会增加耗电和发热。
 
-[下载 v1.5.5](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.5) · [HiveOS 飞行表](HiveOS.md) · [Windows](#windows) · [Linux、HiveOS 和 WSL2](#linuxhiveos-和-wsl2) · [开发费如何计算](#开发费如何计算)
+[下载 v1.5.5](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.5) · [HiveOS 快捷飞行表（已预填 0.5% 开发费）](pearlzero-flight-quick.json) · [飞行表教程](HiveOS.md) · [Windows](#windows) · [Linux、HiveOS 和 WSL2](#linuxhiveos-和-wsl2) · [开发费如何计算](#开发费如何计算)
 
 ## 选一个包
 
 | 平台 | 下载 | 首次使用 |
 | --- | --- | --- |
 | Windows x64 | [Windows ZIP](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/PearlZero-1.5.5-Windows-x64.zip) | 解压，双击 `4-self-test.cmd` |
-| HiveOS 飞行表 | [专用包](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/pearlzero-1.5.5.tar.gz) · [飞行表模板](pearlzero-flight.json) | 按下方说明导入 JSON，HiveOS 会自动下载专用包 |
+| HiveOS 飞行表 | [快捷版 JSON](pearlzero-flight-quick.json) · [手填版 JSON](pearlzero-flight.json) | 导入模板，选择自己的 PRL 钱包，同意费率后应用。HiveOS 会自动下载专用包 |
 | Linux x86-64、WSL2、HiveOS 终端 | [Linux TAR.GZ](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/PearlZero-1.5.5-Linux-HiveOS-WSL-x64.tar.gz) 或 [ZIP](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/PearlZero-1.5.5-Linux-HiveOS-WSL-x64.zip) | 解压后运行 `bash run.sh self` |
 
 [SHA-256 校验清单](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/SHA256SUMS.txt) 覆盖本版全部压缩包。下载页自动生成的 Source code 只含仓库文档及飞行表。可执行程序在上表的发布附件里。
 
 ## HiveOS 飞行表
 
-1. 复制 [飞行表 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight.json) 全文，在 **Flight Sheets → Import from Clipboard** 粘贴，选择你自己的 PRL 钱包。
-2. 阅读费率说明，若同意，在 **Extra config arguments** 填写 `--accept-dev-fee=0.5`。保持空白不会启动。
-3. 保存后应用到目标矿机。建议先试一台。手动填写、温控、中转和故障排查见 [HiveOS 教程](HiveOS.md)。
+**快捷版已预填 0.5% 开发费确认参数，默认直连 K 池（Kryptex）。** 仅导入不会启动挖矿。应用到矿机即表示你同意按每张卡总计算量的 0.5% 上限收取开发费。
+
+1. 打开 [快捷版飞行表](pearlzero-flight-quick.json)，用复制按钮复制整个 JSON，或[打开纯文本](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight-quick.json)全选复制。
+2. 在 HiveOS 的 **Flight Sheets → Import from Clipboard** 粘贴，选择自己的 PRL 钱包。
+3. 核对钱包和费率，同意后保存并应用到目标矿机。**无需再填参数。** 建议先试一台。
+
+如需自行确认参数，可用 [手填版](pearlzero-flight.json)。两版都使用同一个 1.5.5 安装包。配置说明和故障排查见 [HiveOS 教程](HiveOS.md)。
 
 ## 显卡要求
 
