@@ -73,23 +73,12 @@ Linux CUDA loader uses github.com/ebitengine/purego v0.8.3 (Apache-2.0)
 Copyright The Ebitengine Authors
 License included in LICENSE-purego.txt.
 
-External CUDA dependencies for PearlZero 1.5.4
+PearlZero 1.5.5 embedded CUDA modules
 
-The following five third-party CUDA files are NOT included in the public
-source or binary archives. The compatible SM75 search image and layout
-planner originate from SRBMiner 3.9.8. The compatible SM86, SM89 and SM120
-search images originate from SRBMiner 3.9.0. Only use files you are
-authorized to use. Copyright and terms remain with the respective owners.
-The ISC notices above apply to the named references. No rights to third-party
-CUDA images are implied. The included helper images are compiled from the
-CUDA source in gpu/ and legacy/device/ in the source distribution.
-
-SM75 profile 49, external srb_c0-sm75-398.cubin
-SM75 SHA-256   a4f6b66e8261f5121d64fdda18f862dc7125c7fa90955cf67b49d0b095481207
-SM75 profile 49, external plan-sm75-398.cubin (14,679,840 bytes)
-Plan SHA-256   245a5ca895c75db175f876c99f23da23a26c04760c542a770c9612153df7ab10
-
-Profile 45, external sm86.cubin, sm89.cubin and sm120.cubin
-SM86 SHA-256   c638e7994451bebd138ef66781b2a5c936424df10760046878954f80189df86a
-SM89 SHA-256   a23c8505673dd75acb0ad869a4a0411615e24d8400ab76c43c3f9f46fa926861
-SM120 SHA-256  e8b8aa76a99250117718557aa4852df049a8f676af837739fe65e7b8099529ac
+This distribution contains the built-in PearlZero profile 45 kernels
+compiled for NVIDIA SM75, SM86, SM89 and SM120 with NVRTC 12.8.
+The computation and verification paths use the ISC-licensed references
+listed above. No SRBMiner executable, SRBMiner GPU module, external
+CUDA image or CUDA Toolkit installation is required by this release.
+The NVIDIA display driver is installed and maintained separately.
+The copyright and license notices above apply to their named components.

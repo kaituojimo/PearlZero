@@ -1,60 +1,55 @@
-# PearlZero 1.5.4
+# PearlZero 1.5.5
 
-**PearlZero 是一款用 NVIDIA 显卡挖掘 Pearl（PRL）的前台矿工。** 它使用 Pearl INT7 V3 任务，支持离线自检、算力测试和向矿池提交份额。Windows 启动脚本一次运行一张卡，Linux、HiveOS 和 WSL2 启动器支持 1 至 16 张兼容显卡混用。
+**NVIDIA 显卡挖掘 Pearl（PRL），支持 Windows、Linux、HiveOS 和 WSL2。** 本版内置 RTX 20、30、40、50 系对应的 CUDA 计算模块，按每张卡的实际计算能力自动选择。**无需单独下载或复制 `.cubin` 文件，也无需安装 CUDA Toolkit。** 请先安装匹配显卡的 NVIDIA 驱动。
 
-> **开发费（抽水）上限为每张卡总计算量的 0.5%。** 每完成 199 个用户计算单位，最多分配 1 个给开发者。离线自检、跑分不收费。实池测试和挖矿均需先同意费率，并通过独立的开发费矿池验证。
->
-> **请在下载前核对显卡模块。** 发布包不含第三方 CUDA 核心文件。缺少与显卡匹配且获准使用的 `.cubin` 文件时，程序无法挖矿。只在有权使用的设备上运行，挖矿会耗电并产生热量。
+> **开发费（抽水）上限为每张卡总计算量的 0.5%。** 每完成 199 个用户计算单位，最多分配 1 个给开发者。离线自检和跑分不收费。实池测试和挖矿均需先同意费率，并通过独立的开发费矿池验证。仅在有权使用的设备上运行，挖矿会增加耗电和发热。
 
-[下载 v1.5.4](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.4) · [HiveOS 飞行表](HiveOS.md) · [显卡要求](#显卡要求) · [Windows](#windows) · [Linux、HiveOS 和 WSL2](#linuxhiveos-和-wsl2) · [开发费如何计算](#开发费如何计算) · [常见问题](#常见问题)
+[下载 v1.5.5](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.5) · [HiveOS 飞行表](HiveOS.md) · [Windows](#windows) · [Linux、HiveOS 和 WSL2](#linuxhiveos-和-wsl2) · [开发费如何计算](#开发费如何计算)
+
+## 选一个包
+
+| 平台 | 下载 | 首次使用 |
+| --- | --- | --- |
+| Windows x64 | [Windows ZIP](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/PearlZero-1.5.5-Windows-x64.zip) | 解压，双击 `4-self-test.cmd` |
+| HiveOS 飞行表 | [专用包](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/pearlzero-1.5.5.tar.gz) · [飞行表模板](pearlzero-flight.json) | 按下方说明导入 JSON，HiveOS 会自动下载专用包 |
+| Linux x86-64、WSL2、HiveOS 终端 | [Linux TAR.GZ](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/PearlZero-1.5.5-Linux-HiveOS-WSL-x64.tar.gz) 或 [ZIP](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/PearlZero-1.5.5-Linux-HiveOS-WSL-x64.zip) | 解压后运行 `bash run.sh self` |
+
+[SHA-256 校验清单](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/SHA256SUMS.txt) 覆盖本版全部压缩包。下载页自动生成的 Source code 只含仓库文档及飞行表。可执行程序在上表的发布附件里。
 
 ## HiveOS 飞行表
 
-**[打开导入教程](HiveOS.md) · [复制 JSON 模板](pearlzero-flight.json) · [原始 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight.json)**
-
-1. 将有权使用的匹配 CUDA 模块放在矿机的 `/opt/pearlzero/modules/`，只需按架构各准备一套。
-2. 在 HiveOS 的 **Flight Sheets → Import from Clipboard** 粘贴完整 JSON，选择自己的 PRL 钱包。模板没有预填收款地址。
-3. 阅读费率说明后，若同意开发费，在 **Extra config arguments** 手动填写 `--accept-dev-fee=0.5`，保存并应用。留空不会挖矿。
-4. 手动添加时，Custom 矿工名用 `pearlzero`，安装链接为 [pearlzero-1.5.4.tar.gz](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.4/pearlzero-1.5.4.tar.gz)。普通 Linux 包只适合在终端中运行。
-
-适配器已通过 Linux 离线测试。尚未验证实际 HiveOS 面板导入和飞行表实池出份额，建议先在单台机器上验证。
-
-## 下载
-
-| 平台 | 发布文件 | 运行环境 |
-| --- | --- | --- |
-| Windows x64 | [Windows ZIP](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.4/PearlZero-1.5.4-Windows-x64.zip) | NVIDIA 驱动、Windows PowerShell 5.1 |
-| HiveOS 飞行表 | [Custom 专用包](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.4/pearlzero-1.5.4.tar.gz) · [单独校验清单](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.4/pearlzero-1.5.4.tar.gz.sha256) | 自定义矿工，Python 3.7 或更高版本 |
-| Linux、HiveOS、WSL2 终端版 | [Linux TAR.GZ](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.4/PearlZero-1.5.4-Linux-HiveOS-WSL-x64.tar.gz) 或 [ZIP](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.4/PearlZero-1.5.4-Linux-HiveOS-WSL-x64.zip) | NVIDIA 驱动、Bash、glibc、Python 3.7 或更高版本 |
-
-请从 Release 的 **Assets** 选择上述压缩包。GitHub 自动生成的 `Source code` 压缩包不含矿工可执行文件。飞行表专用包使用上表的独立校验清单。原有三个压缩包请对照 [SHA256SUMS.txt](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.4/SHA256SUMS.txt) 校验压缩包。解压目录中的同名文件用于校验包内文件。
+1. 复制 [飞行表 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight.json) 全文，在 **Flight Sheets → Import from Clipboard** 粘贴，选择你自己的 PRL 钱包。
+2. 阅读费率说明，若同意，在 **Extra config arguments** 填写 `--accept-dev-fee=0.5`。保持空白不会启动。
+3. 保存后应用到目标矿机。建议先试一台。手动填写、温控、中转和故障排查见 [HiveOS 教程](HiveOS.md)。
 
 ## 显卡要求
 
-先运行 `nvidia-smi` 检查驱动、温度、功耗和 GPU 编号。以实际 CUDA 计算能力为准。飞行表模式按 [专用教程](HiveOS.md) 准备模块，启动时自动校验并导入。使用终端版时，把所需模块放在 `PearlZero.exe` 或 `pearlzero` **同一目录**。混卡时按架构各放一套，同型号多卡共用一套。
-
-| 常见型号 | 计算能力 | 需自行提供的文件 |
+| 常见系列 | 计算能力 | 内置模式 |
 | --- | --- | --- |
-| RTX 20 系 | 7.5 | `srb_c0-sm75-398.cubin` 和 `plan-sm75-398.cubin` |
-| RTX 30 系 | 8.6 | `sm86.cubin` |
-| RTX 40 系 | 8.9 | `sm89.cubin` |
-| RTX 50 系 | 12.0 | `sm120.cubin` |
+| RTX 20 系 | 7.5 | SM75 兼容模式 |
+| RTX 30 系 | 8.6 | SM86 |
+| RTX 40 系 | 8.9 | SM89 |
+| RTX 50 系 | 12.0 | SM120 |
 
-例如，两张 RTX 3060、两张 RTX 5060 Ti 和一张 RTX 5080 的混卡机需要 `sm86.cubin` 和 `sm120.cubin`。模块版本、来源及 SHA-256 见 [NOTICES.txt](NOTICES.txt)。请勿通过改名代替正确的文件。
+以驱动报告的计算能力为准。Windows 启动器一次选择一张卡，Linux 和 HiveOS 可同时运行 1 至 16 张兼容卡。例如两张 3060、两张 5060 Ti 和一张 5080 可以直接共用一个包。每张卡启动时都做 CPU/GPU 一致性自检，未通过会停止。自检通过只代表计算结果匹配，实际算力和能效请在相同频率和功耗下测试，尤其是 20 系兼容模式。
+
+**本版验证范围**　Windows 4070 Laptop 和 Linux 5060 Ti 已通过离线自检，HiveOS 适配器通过 17 项离线测试。20、30 系尚未进行本版实卡测试，实际 HiveOS 面板与实池提交也待验证。
 
 ## 第一次运行
 
-1. 解压到可写、可执行的目录。按上表准备模块，先做离线自检。
+1. 解压到可写、可执行的目录。先做离线自检。
 2. 选择实池测试。读完费率提示后，输入 `0.5%` 确认，再输入**你自己的公开 PRL 收款地址或矿池 ID**。不要输入开发费地址、私钥、助记词或密码。
 3. 启动器默认连接 Kryptex 的 `stratum+ssl://prl.kryptex.network:8048`。看到用户会话的 `Share accepted` 表示矿池已接收一份用户份额。`Pool authorized` 只表示已授权。带 `[dev fee]` 的记录单独统计。
 4. 测试结束后再启动持续挖矿。按 **Ctrl+C** 停止当前进程。不要在同一张卡上同时运行测试和正式挖矿。
 
 ## Windows
 
+需要 Windows PowerShell 5.1 和可用的 NVIDIA 驱动。
+
 用 PowerShell 在下载目录运行以下命令，核对结果与发布页的校验清单。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\PearlZero-1.5.4-Windows-x64.zip
+Get-FileHash -Algorithm SHA256 .\PearlZero-1.5.5-Windows-x64.zip
 ```
 
 解压后双击对应脚本，或者在解压目录的 PowerShell 中执行。默认使用 GPU 0。要改用 GPU 1，在命令后加空格和编号，例如 `.\4-self-test.cmd 1`。
@@ -69,20 +64,20 @@ Get-FileHash -Algorithm SHA256 .\PearlZero-1.5.4-Windows-x64.zip
 
 ## Linux、HiveOS 和 WSL2
 
-本节适用于终端手动运行。使用 HiveOS 控制面板时，请按 [飞行表教程](HiveOS.md) 操作。WSL2 需要在 Linux 环境中能访问 CUDA 和 NVIDIA 温度传感器。
+本节适用于终端手动运行。需要 Bash、glibc 和 Python 3.7 或更新版本。HiveOS 面板用户请看 [飞行表教程](HiveOS.md)。WSL2 需要在 Linux 环境中能访问 CUDA 和 NVIDIA 温度传感器。
 
 ```bash
-sha256sum PearlZero-1.5.4-Linux-HiveOS-WSL-x64.tar.gz
+sha256sum PearlZero-1.5.5-Linux-HiveOS-WSL-x64.tar.gz
 # 与发布页校验清单一致后再解压
-tar -xzf PearlZero-1.5.4-Linux-HiveOS-WSL-x64.tar.gz
-cd PearlZero-1.5.4-Linux-HiveOS-WSL-x64
+tar -xzf PearlZero-1.5.5-Linux-HiveOS-WSL-x64.tar.gz
+cd PearlZero-1.5.5-Linux-HiveOS-WSL-x64
 sha256sum -c SHA256SUMS.txt
 chmod +x pearlzero run.sh
 bash run.sh info
 ./pearlzero --fee-info
 ```
 
-准备好匹配的显卡模块后，依次进行自检和实池测试。测试最长挖矿 10 分钟，不会覆盖首次开发费计算窗口。
+依次进行自检和实池测试。测试最长挖矿 10 分钟，不会覆盖首次开发费计算窗口。
 
 ```bash
 bash run.sh self
@@ -150,7 +145,7 @@ $env:PEARL_TLS_RELAY = "relay.lan:18048"
 
 | 现象 | 处理方法 |
 | --- | --- |
-| 找不到 `.cubin` 或校验失败 | 检查模块是否和主程序在同一目录，按 [NOTICES.txt](NOTICES.txt) 核对文件名、架构及校验值 |
+| 找不到支持的显卡 | 用 `nvidia-smi` 核对驱动和计算能力。使用本版完整压缩包并解压到新目录，不要混用旧版脚本 |
 | 启动检查超时 | 检查网络、系统时间、证书信任和矿池端口。使用中转时确认它支持独立 TCP 透传 |
 | 10 分钟测试结束后停止 | 测试模式有限时。需要持续运行时选择 `1-start-mining.cmd` 或 `bash run.sh mine` |
 | 本地显示算力但暂时没有接收 | 确认用户矿池已授权、收到新任务，核对自己的地址和矿工名。短时间内零份额可能正常 |
@@ -158,4 +153,6 @@ $env:PEARL_TLS_RELAY = "relay.lan:18048"
 
 ## 组件说明
 
-请保留 [第三方声明](NOTICES.txt) 和 [purego 许可](LICENSE-purego.txt)。本发布包不包含第三方 CUDA 核心文件的再分发许可。
+请保留 [第三方声明](NOTICES.txt) 和 [purego 许可](LICENSE-purego.txt)。本版本使用项目源码编译的内置模块，无需另配第三方 CUDA 核心文件。
+
+上一版的使用要求不同，旧包请参考 [1.5.4 原版说明](https://github.com/kaituojimo/PearlZero/blob/a7e89c7f5502aad61893a2eb92d0beafc229291c/README.md)。

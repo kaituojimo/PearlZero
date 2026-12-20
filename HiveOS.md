@@ -1,31 +1,16 @@
-# PearlZero 1.5.4 的 HiveOS 飞行表
+# PearlZero 1.5.5 的 HiveOS 飞行表
 
 使用 HiveOS 的 Custom 矿工运行 Pearl（PRL），连接 Kryptex 的 PearlHash TLS 矿池。适用于 Linux x86-64 和 1 至 16 张兼容的 NVIDIA 显卡。需要 Bash、Python 3.7 或更高版本、可用的 NVIDIA 驱动和显卡温度传感器。
 
 **开发费为每卡总计算量的 0.5% 上限。** 导入模板不会自动同意收费。请先阅读下方规则，再手动填写确认参数。模板没有预填收款账户。请只选自己的公开 PRL 钱包，不要输入私钥、助记词、交易所登录密码。
 
-[复制飞行表 JSON](https://github.com/kaituojimo/PearlZero/blob/main/pearlzero-flight.json) · [查看纯文本 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight.json) · [下载专用包](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.4/pearlzero-1.5.4.tar.gz) · [下载 SHA-256](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.4/pearlzero-1.5.4.tar.gz.sha256)
+[复制飞行表 JSON](https://github.com/kaituojimo/PearlZero/blob/main/pearlzero-flight.json) · [查看纯文本 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight.json) · [下载专用包](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/pearlzero-1.5.5.tar.gz) · [下载 SHA-256](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/SHA256SUMS.txt)
 
-## 1. 首次使用先准备显卡模块
+## 1. 准备工作
 
-**专用包不附带第三方 CUDA 核心。** 每台机器只需按实际架构各准备一套。如果你有获准使用的匹配文件，请将它们放到矿机的 `/opt/pearlzero/modules/` 目录。该目录独立于 HiveOS 更新时会清理的安装目录。来源、版本和文件校验值见 [NOTICES.txt](NOTICES.txt)。
+**直接导入即可。** 包内已集成 SM75、SM86、SM89 与 SM120 的 CUDA 计算模块。无需安装 CUDA Toolkit、下载其他矿工或手动准备任何 `.cubin` 文件。确认 `nvidia-smi` 能读到显卡和温度即可。混卡也只需一份飞行表。20 系使用兼容模式，建议先在单台机器上比较实际算力和功耗。
 
-| 常见型号 | 计算能力 | 需要的文件 |
-| --- | --- | --- |
-| RTX 20 系 | 7.5 | `srb_c0-sm75-398.cubin` 和 `plan-sm75-398.cubin` |
-| RTX 30 系 | 8.6 | `sm86.cubin` |
-| RTX 40 系 | 8.9 | `sm89.cubin` |
-| RTX 50 系 | 12.0 | `sm120.cubin` |
-
-例如一台矿机有两张 3060、两张 5060 Ti 和一张 5080。先把已有的两个模块传到矿机，在这两个文件所在目录执行以下命令。其他机型请按表替换文件名。
-
-```bash
-nvidia-smi
-sudo install -d -m 0755 /opt/pearlzero/modules
-sudo install -m 0644 sm86.cubin sm120.cubin /opt/pearlzero/modules/
-```
-
-矿工会根据显卡型号查找所需文件，校验大小和 SHA-256 后复制到可执行程序旁。缺失、版本不符、校验失败或显卡不受支持时停止，不会从其他网站下载模块。请使用普通文件。
+已在用 1.5.4 的矿机，请更换为本版 JSON 或将安装链接更新到下方的 1.5.5 地址。旧版模块目录可保留，本版不会读取。更新前请备份放在矿工安装目录中的自有文件，HiveOS 更新时可能替换整个安装目录。
 
 ## 2. 导入飞行表
 
@@ -37,7 +22,7 @@ sudo install -m 0644 sm86.cubin sm120.cubin /opt/pearlzero/modules/
 
 ## 3. 手动填写
 
-没有剪贴板导入入口时，可以手动创建飞行表。新建时将 Pool 选为 **Configure in miner**，Miner 选为 **Custom**。专用安装包以小写 `pearlzero-1.5.4.tar.gz` 结尾，普通 Linux 包和 ZIP 不能用于此处。
+没有剪贴板导入入口时，可以手动创建飞行表。新建时将 Pool 选为 **Configure in miner**，Miner 选为 **Custom**。专用安装包以小写 `pearlzero-1.5.5.tar.gz` 结尾，普通 Linux 包和 ZIP 不能用于此处。
 
 | 字段 | 填写内容 |
 | --- | --- |
@@ -46,13 +31,13 @@ sudo install -m 0644 sm86.cubin sm120.cubin /opt/pearlzero/modules/
 | Pool | `Configure in miner` |
 | Miner | `Custom` |
 | Miner name | `pearlzero` |
-| Installation URL | `https://github.com/kaituojimo/PearlZero/releases/download/v1.5.4/pearlzero-1.5.4.tar.gz` |
+| Installation URL | `https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/pearlzero-1.5.5.tar.gz` |
 | Hash algorithm | `pearlhash` |
 | Wallet and worker template | `%WAL%/%WORKER_NAME%` |
 | Pool URL | `stratum+ssl://prl.kryptex.network:8048` |
 | Pass | `x` |
 | Extra config arguments | 同意开发费后填写 `--accept-dev-fee=0.5` |
-| Flight Sheet Name | `PearlZero 1.5.4 PRL` |
+| Flight Sheet Name | `PearlZero 1.5.5 PRL` |
 
 矿工名使用 1 至 48 个英文字母、数字、点、下划线或短横线。这个版本的飞行表只接受上面的 Kryptex TLS 端点，不接受其他矿池、明文连接、脚本命令或额外钱包参数。
 
@@ -98,11 +83,11 @@ python3 -I -B -X utf8 ./launcher.py stats
 | --- | --- |
 | `No pending start` | 查看更早的错误。排除故障后重新应用飞行表，不要循环手动执行 `h-run.sh` |
 | 提示未确认费率 | 核对 Extra config arguments 是否已填写同意参数。不同意时保持空白 |
-| `Missing` 或 `SHA-256 mismatch` | 核对上表和 [NOTICES.txt](NOTICES.txt)，检查模块路径、版本及校验值 |
+| 校验失败 | 检查专用包的 SHA-256，重新下载对应版本，不要混用旧版文件 |
 | 安装时报矿工名错误 | 确认名称为小写 `pearlzero`，URL 末尾无查询参数，未使用普通 Linux 包 |
 | 统计为 0 或未显示 | 检查首次授权、温度、监控端口冲突及驱动，确认没有其他程序占用同一张卡 |
 | 授权超时 | 检查网络、系统时间、TLS 证书及目标端口。中转必须支持多条独立的 TCP 连接 |
 
-矿工停止且已安装专用包时，可在 `/hive/miners/custom/pearlzero` 中运行 `python3 -I -B -X utf8 ./flight.py check` 检查并导入显卡模块。此命令不连接矿池、不挖矿。
+矿工停止且已安装专用包时，可在 `/hive/miners/custom/pearlzero` 中运行 `python3 -I -B -X utf8 ./flight.py check` 核验程序版本、文件校验值并列出显卡。此命令不连接矿池、不挖矿。
 
 参考 [HiveOS 自定义矿工接口](https://github.com/minershive/hiveos-linux/tree/master/hive/miners/custom) 和 [Kryptex 的 PRL 飞行表导入指引](https://pool.kryptex.com/prl?os=HiveOS)。
