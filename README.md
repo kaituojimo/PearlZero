@@ -1,30 +1,37 @@
-# PearlZero 1.5.5
+# PearlZero 1.5.6
 
-**NVIDIA 显卡挖掘 Pearl（PRL），支持 Windows、Linux、HiveOS 和 WSL2。** 本版内置 RTX 20、30、40、50 系对应的 CUDA 计算模块，按每张卡的实际计算能力自动选择。**无需单独下载或复制 `.cubin` 文件，也无需安装 CUDA Toolkit。** 请先安装匹配显卡的 NVIDIA 驱动。
+**用 NVIDIA 显卡挖 Pearl（PRL），可选鱼池 F2Pool 或 K 池 Kryptex。** Windows 支持按编号选卡，Linux、WSL2 和 HiveOS 支持 1 至 16 张兼容显卡混跑。已内置 CUDA 模块，无需单独安装 CUDA Toolkit。
 
-> **开发费（抽水）上限为每张卡总计算量的 0.5%。** 每完成 199 个用户计算单位，最多分配 1 个给开发者。离线自检和跑分不收费。实池测试和挖矿均需先同意费率，并通过独立的开发费矿池验证。仅在有权使用的设备上运行，挖矿会增加耗电和发热。
+[下载 v1.5.6](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.6) · [HiveOS 教程](HiveOS.md) · [开发费规则](#开发费如何计算) · [SHA-256](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/SHA256SUMS.txt)
 
-[下载 v1.5.5](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.5) · [HiveOS 快捷飞行表（已预填 0.5% 开发费）](pearlzero-flight-quick.json) · [飞行表教程](HiveOS.md) · [Windows](#windows) · [Linux、HiveOS 和 WSL2](#linuxhiveos-和-wsl2) · [开发费如何计算](#开发费如何计算)
+> **开发费上限为每张卡总计算量的 0.5%。** 每完成 199 个用户计算单位，最多分配 1 个给开发者。离线自检和跑分免费。选择鱼池挖矿时，开发费仍通过独立的 Kryptex TLS 会话处理。启动前需连通开发费矿池并通过验证。仅在有权使用的设备上运行，挖矿会增加耗电和发热。
 
-## 选一个包
+## 选择矿池
 
-| 平台 | 下载 | 首次使用 |
+| 用户矿池 | 用户名或钱包栏填写什么 | 连接方式 |
 | --- | --- | --- |
-| Windows x64 | [Windows ZIP](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/PearlZero-1.5.5-Windows-x64.zip) | 解压，双击 `4-self-test.cmd` |
-| HiveOS 飞行表 | [快捷版 JSON](pearlzero-flight-quick.json) · [手填版 JSON](pearlzero-flight.json) | 导入模板，选择自己的 PRL 钱包，同意费率后应用。HiveOS 会自动下载专用包 |
-| Linux x86-64、WSL2、HiveOS 终端 | [Linux TAR.GZ](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/PearlZero-1.5.5-Linux-HiveOS-WSL-x64.tar.gz) 或 [ZIP](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/PearlZero-1.5.5-Linux-HiveOS-WSL-x64.zip) | 解压后运行 `bash run.sh self` |
+| [鱼池 F2Pool](https://f2pool.zendesk.com/hc/zh-cn/articles/59248379419417) | 鱼池挖矿账户名或子账户名，矿工名单独填写。收款地址在鱼池后台设置 | `stratum+tcp://pearl.f2pool.com:5500`，明文 TCP |
+| K 池 Kryptex | 自己的公开 PRL 地址或 K 池 ID | `stratum+ssl://prl.kryptex.network:8048`，TLS |
 
-[SHA-256 校验清单](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/SHA256SUMS.txt) 覆盖本版全部压缩包。下载页自动生成的 Source code 只含仓库文档及飞行表。可执行程序在上表的发布附件里。
+鱼池直连时，挖矿账户名、矿工名和提交数据在网络中以明文传输。请使用可信网络，切勿输入登录密码、私钥或助记词。两条线路不会相互自动切换。
+
+## 下载和启动
+
+| 平台 | 下载 | 鱼池测试 → 持续运行 | K 池测试 → 持续运行 |
+| --- | --- | --- | --- |
+| Windows x64 | [ZIP](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/PearlZero-1.5.6-Windows-x64.zip) | `6-test-f2pool.cmd` → `5-start-f2pool.cmd` | `2-test-pool.cmd` → `1-start-mining.cmd` |
+| Linux x86-64、WSL2 | [TAR.GZ](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/PearlZero-1.5.6-Linux-HiveOS-WSL-x64.tar.gz) · [ZIP](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/PearlZero-1.5.6-Linux-HiveOS-WSL-x64.zip) | `bash run.sh test --pool f2pool` → `bash run.sh mine --pool f2pool` | `bash run.sh test` → `bash run.sh mine` |
+
+GitHub 自动生成的 Source code 只包含仓库文档和模板。运行程序请下载上表中的安装包。升级时请完整解压到新目录，保留旧版以便回退。
 
 ## HiveOS 飞行表
 
-**快捷版已预填 0.5% 开发费确认参数，默认直连 K 池（Kryptex）。** 仅导入不会启动挖矿。应用到矿机即表示你同意按每张卡总计算量的 0.5% 上限收取开发费。
+| 矿池 | 快捷版，已预填 0.5% 开发费确认 | 手填版，需自行确认 |
+| --- | --- | --- |
+| 鱼池 | [复制鱼池 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/v1.5.6/pearlzero-flight-f2pool-quick.json) | [鱼池手填版](pearlzero-flight-f2pool.json) |
+| K 池 | [复制 K 池 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/v1.5.6/pearlzero-flight-quick.json) | [K 池手填版](pearlzero-flight.json) |
 
-1. 打开 [快捷版飞行表](pearlzero-flight-quick.json)，用复制按钮复制整个 JSON，或[打开纯文本](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight-quick.json)全选复制。
-2. 在 HiveOS 的 **Flight Sheets → Import from Clipboard** 粘贴，选择自己的 PRL 钱包。
-3. 核对钱包和费率，同意后保存并应用到目标矿机。**无需再填参数。** 建议先试一台。
-
-如需自行确认参数，可用 [手填版](pearlzero-flight.json)。两版都使用同一个 1.5.5 安装包。配置说明和故障排查见 [HiveOS 教程](HiveOS.md)。
+在 **Flight Sheets → Import from Clipboard** 导入整份 JSON。鱼池用户在 PRL 钱包的地址栏填**挖矿账户名或子账户名**，矿工名由 HiveOS 自动传入。仅导入不会开挖。请先核对矿池和账户，阅读[收费和停机规则](HiveOS.md#5-收费和停机规则)，同意后再应用。建议先试一台矿机。
 
 ## 显卡要求
 
@@ -37,14 +44,14 @@
 
 以驱动报告的计算能力为准。Windows 启动器一次选择一张卡，Linux 和 HiveOS 可同时运行 1 至 16 张兼容卡。例如两张 3060、两张 5060 Ti 和一张 5080 可以直接共用一个包。每张卡启动时都做 CPU/GPU 一致性自检，未通过会停止。自检通过只代表计算结果匹配，实际算力和能效请在相同频率和功耗下测试，尤其是 20 系兼容模式。
 
-**本版验证范围**　Windows 4070 Laptop 和 Linux 5060 Ti 已通过离线自检，HiveOS 适配器通过 17 项离线测试。20、30 系尚未进行本版实卡测试，实际 HiveOS 面板与实池提交也待验证。
+**本版验证范围**　已通过鱼池直连授权并收到 V3 任务，独立 K 池开发费预检通过。Windows 和 Linux 启动参数、HiveOS 飞行表及模拟混卡配置通过离线测试。尚未在本版验证实卡提交、实际 HiveOS 面板、长期有效算力或结算。
 
 ## 第一次运行
 
-1. 解压到可写、可执行的目录。先做离线自检。
-2. 选择实池测试。读完费率提示后，输入 `0.5%` 确认，再输入**你自己的公开 PRL 收款地址或矿池 ID**。不要输入开发费地址、私钥、助记词或密码。
-3. 启动器默认连接 Kryptex 的 `stratum+ssl://prl.kryptex.network:8048`。看到用户会话的 `Share accepted` 表示矿池已接收一份用户份额。`Pool authorized` 只表示已授权。带 `[dev fee]` 的记录单独统计。
-4. 测试结束后再启动持续挖矿。按 **Ctrl+C** 停止当前进程。不要在同一张卡上同时运行测试和正式挖矿。
+1. 核对下载包的 SHA-256 并解压到可写、可执行的目录。先做离线自检。
+2. 根据上表选择对应的矿池测试。读完费率说明后，输入 `0.5%` 确认，再填写自己的收款信息。鱼池账户与矿工名分开填，示例为 `example01` 和 `rig01`。
+3. `Pool authorized` 表示已登录。用户会话显示 `Share accepted` 才代表矿池接收了一份用户份额。带 `[dev fee]` 的记录单独统计。请在对应矿池后台核对矿工和有效算力。
+4. 结束测试后再启动持续挖矿。按 **Ctrl+C** 停止终端进程。不要在同一张卡上同时运行测试和正式挖矿。
 
 ## Windows
 
@@ -53,7 +60,7 @@
 用 PowerShell 在下载目录运行以下命令，核对结果与发布页的校验清单。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\PearlZero-1.5.5-Windows-x64.zip
+Get-FileHash -Algorithm SHA256 .\PearlZero-1.5.6-Windows-x64.zip
 ```
 
 解压后双击对应脚本，或者在解压目录的 PowerShell 中执行。默认使用 GPU 0。要改用 GPU 1，在命令后加空格和编号，例如 `.\4-self-test.cmd 1`。
@@ -63,32 +70,34 @@ Get-FileHash -Algorithm SHA256 .\PearlZero-1.5.5-Windows-x64.zip
 | 查看费率和公开收款地址 | `.\PearlZero.exe --fee-info` | 输出后退出，不联网 |
 | 离线自检 | `.\4-self-test.cmd` | 检查输出中的 `PASS` |
 | 离线跑分 | `.\3-benchmark.cmd` | 约 90 秒 |
-| 实池测试 | `.\2-test-pool.cmd` | 收到首个用户接收回执，或挖矿满 10 分钟 |
-| 持续挖矿 | `.\1-start-mining.cmd` | 手动停止或触发保护 |
+| 鱼池测试 | `.\6-test-f2pool.cmd` | 收到首个用户接收回执，或挖矿满 10 分钟 |
+| 鱼池持续挖矿 | `.\5-start-f2pool.cmd` | 手动停止或触发保护 |
+| K 池测试 | `.\2-test-pool.cmd` | 收到首个用户接收回执，或挖矿满 10 分钟 |
+| K 池持续挖矿 | `.\1-start-mining.cmd` | 手动停止或触发保护 |
 
 ## Linux、HiveOS 和 WSL2
 
 本节适用于终端手动运行。需要 Bash、glibc 和 Python 3.7 或更新版本。HiveOS 面板用户请看 [飞行表教程](HiveOS.md)。WSL2 需要在 Linux 环境中能访问 CUDA 和 NVIDIA 温度传感器。
 
 ```bash
-sha256sum PearlZero-1.5.5-Linux-HiveOS-WSL-x64.tar.gz
+sha256sum PearlZero-1.5.6-Linux-HiveOS-WSL-x64.tar.gz
 # 与发布页校验清单一致后再解压
-tar -xzf PearlZero-1.5.5-Linux-HiveOS-WSL-x64.tar.gz
-cd PearlZero-1.5.5-Linux-HiveOS-WSL-x64
+tar -xzf PearlZero-1.5.6-Linux-HiveOS-WSL-x64.tar.gz
+cd PearlZero-1.5.6-Linux-HiveOS-WSL-x64
 sha256sum -c SHA256SUMS.txt
 chmod +x pearlzero run.sh
 bash run.sh info
 ./pearlzero --fee-info
 ```
 
-依次进行自检和实池测试。测试最长挖矿 10 分钟，不会覆盖首次开发费计算窗口。
+先运行 `bash run.sh self` 做离线自检。以下为鱼池示例，`rig01` 可替换为你自己的矿工名。测试最长挖矿 10 分钟，不会覆盖首次开发费计算窗口。测试完成并核对结果后，再单独运行第二条命令。
 
 ```bash
-bash run.sh self
-bash run.sh test
+bash run.sh test --pool f2pool --worker rig01
+bash run.sh mine --pool f2pool --worker rig01
 ```
 
-确认运行正常后，使用 `bash run.sh mine` 持续挖矿。需要自定义矿工名和温度停止值时，可改用下面的命令。
+省略 `--pool` 或使用 `--pool kryptex` 都选择 K 池。`--worker` 优先于 `PEARL_WORKER`，两者都未设置时默认 `pearlzero`。例如在 K 池设置矿工名和温度上限。
 
 ```bash
 PEARL_WORKER=rig01 PEARL_TEMP_LIMIT=78 bash run.sh mine
@@ -143,7 +152,7 @@ $env:PEARL_TLS_RELAY = "relay.lan:18048"
 .\1-start-mining.cmd
 ```
 
-默认 Kryptex 用户会话和开发费会话分别经该端口建立 TLS 连接，仍验证矿池域名。其他自定义用户矿池沿用原配置。指定的中转无法使用时不会回退到直连或明文。取消设置 `PEARL_TLS_RELAY` 后可恢复默认直连。
+默认 Kryptex 用户会话和开发费会话分别经该端口建立 TLS 连接，仍验证矿池域名。选择鱼池时，该设置仅作用于开发费会话，用户仍直连鱼池 TCP 入口。指定的中转无法使用时不会回退到直连或明文。取消设置 `PEARL_TLS_RELAY` 后可恢复默认直连。
 
 ## 常见问题
 
@@ -151,7 +160,7 @@ $env:PEARL_TLS_RELAY = "relay.lan:18048"
 | --- | --- |
 | 找不到支持的显卡 | 用 `nvidia-smi` 核对驱动和计算能力。使用本版完整压缩包并解压到新目录，不要混用旧版脚本 |
 | 启动检查超时 | 检查网络、系统时间、证书信任和矿池端口。使用中转时确认它支持独立 TCP 透传 |
-| 10 分钟测试结束后停止 | 测试模式有限时。需要持续运行时选择 `1-start-mining.cmd` 或 `bash run.sh mine` |
+| 10 分钟测试结束后停止 | 测试模式有限时。请按上表选择对应矿池的持续运行命令 |
 | 本地显示算力但暂时没有接收 | 确认用户矿池已授权、收到新任务，核对自己的地址和矿工名。短时间内零份额可能正常 |
 | 温度不可读或达到停止值 | 先检查 `nvidia-smi`、驱动、散热和显卡负载，恢复正常后再手动运行 |
 
@@ -159,4 +168,4 @@ $env:PEARL_TLS_RELAY = "relay.lan:18048"
 
 请保留 [第三方声明](NOTICES.txt) 和 [purego 许可](LICENSE-purego.txt)。本版本使用项目源码编译的内置模块，无需另配第三方 CUDA 核心文件。
 
-上一版的使用要求不同，旧包请参考 [1.5.4 原版说明](https://github.com/kaituojimo/PearlZero/blob/a7e89c7f5502aad61893a2eb92d0beafc229291c/README.md)。
+需要回退时，请使用 [v1.5.5 完整包](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.5) 和[对应版本说明](https://github.com/kaituojimo/PearlZero/blob/v1.5.5/README.md)。

@@ -1,50 +1,51 @@
-# PearlZero 1.5.5 的 HiveOS 飞行表
+# PearlZero 1.5.6 的 HiveOS 飞行表
 
-使用 HiveOS 的 Custom 矿工运行 Pearl（PRL），连接 Kryptex 的 PearlHash TLS 矿池。适用于 Linux x86-64 和 1 至 16 张兼容的 NVIDIA 显卡。需要 Bash、Python 3.7 或更高版本、可用的 NVIDIA 驱动和显卡温度传感器。
+使用 HiveOS 的 Custom 矿工挖 Pearl（PRL）。选择鱼池或 K 池的模板，先核对钱包栏的内容。四份模板都使用同一个 [1.5.6 专用包](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/pearlzero-1.5.6.tar.gz)，可对照 [SHA-256 清单](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/SHA256SUMS.txt) 校验。
 
-**开发费上限为每张卡总计算量的 0.5%。** 快捷版已预填费率确认参数。仅导入不会启动挖矿，应用快捷版即表示你同意[收费和停机规则](#5-收费和停机规则)。两版均默认直连 K 池，不含钱包地址或中转地址。请选自己的公开 PRL 钱包，不要输入私钥、助记词或密码。
+| 矿池 | PRL 钱包地址栏 | 快捷版，已预填 0.5% 开发费确认 | 手填版 |
+| --- | --- | --- | --- |
+| 鱼池 F2Pool | 挖矿账户名或子账户名 | [复制鱼池 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/v1.5.6/pearlzero-flight-f2pool-quick.json) | [鱼池手填版](pearlzero-flight-f2pool.json) |
+| K 池 Kryptex | 公开 PRL 钱包地址或矿池 ID | [复制 K 池 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/v1.5.6/pearlzero-flight-quick.json) | [K 池手填版](pearlzero-flight.json) |
 
-[快捷版 JSON（已预填 0.5% 开发费）](pearlzero-flight-quick.json) · [快捷版纯文本](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight-quick.json) · [手填版 JSON](pearlzero-flight.json) · [下载专用包](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/pearlzero-1.5.5.tar.gz) · [下载 SHA-256](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/SHA256SUMS.txt)
+**开发费上限为每张卡总计算量的 0.5%。** 仅导入不会启动挖矿。应用快捷版即表示同意[收费和停机规则](#5-收费和停机规则)。选择鱼池时仍需连通独立的 K 池开发费服务。请勿在任何字段里填写登录密码、私钥或助记词。
 
 ## 1. 准备工作
 
-**直接导入即可。** 包内已集成 SM75、SM86、SM89 与 SM120 的 CUDA 计算模块。无需安装 CUDA Toolkit、下载其他矿工或手动准备任何 `.cubin` 文件。确认 `nvidia-smi` 能读到显卡和温度即可。混卡也只需一份飞行表。20 系使用兼容模式，建议先在单台机器上比较实际算力和功耗。
+适用于 Linux x86-64 和 1 至 16 张兼容的 NVIDIA 显卡。需要 Bash、Python 3.7 或更新版本、可用的驱动和可读取的温度传感器。包内已集成 SM75、SM86、SM89 与 SM120 计算模块。20 系使用兼容模式。请先用 `nvidia-smi` 检查显卡和温度。
 
-已在用 1.5.4 的矿机，请更换为本版 JSON 或将安装链接更新到下方的 1.5.5 地址。旧版模块目录可保留，本版不会读取。更新前请备份放在矿工安装目录中的自有文件，HiveOS 更新时可能替换整个安装目录。
+升级时先备份旧飞行表和矿工目录内的自有文件。请使用新版模板，旧版 HiveOS 适配器无法识别鱼池地址。建议先试一台，不要让多个矿工同时占用同一张显卡。
 
 ## 2. 导入飞行表
 
-1. 在 HiveOS 农场的 **Wallets** 里添加 `PRL` 钱包，填写自己的公开收款地址。
-2. 打开 [快捷版模板](pearlzero-flight-quick.json)，用复制按钮复制整个 JSON。也可以打开 [纯文本](https://raw.githubusercontent.com/kaituojimo/PearlZero/main/pearlzero-flight-quick.json) 后全选复制。
-3. 在 **Flight Sheets** 里选 **Import from Clipboard**，导入后选择刚刚添加的 PRL 钱包。
-4. 核对钱包、矿池和开发费，同意后保存并应用到目标矿机。HiveOS 会自动下载专用包。建议先试一台，不要让其他矿工同时使用这些显卡。
-
-快捷版的 **Extra config arguments** 已有 `--accept-dev-fee=0.5`，请勿重复添加。若使用 [手填版](pearlzero-flight.json) 或原安装包内的模板，此栏为空。同意费率后，在 **Setup Miner Config** 中手动填写一次。留空或重复填写都会阻止启动。
+1. 在 **Wallets** 里新建一个 PRL 钱包。使用鱼池时，地址栏只填自己的挖矿账户名或子账户名，例如 `example01`。矿工名取自 HiveOS 的机器名，例如 `rig01`，不要拼到账号后面。收款地址按[鱼池官方教程](https://f2pool.zendesk.com/hc/zh-cn/articles/59248379419417)在鱼池后台绑定。
+2. 复制上表中对应矿池的完整 JSON，在 **Flight Sheets → Import from Clipboard** 中粘贴并导入。选中上一步的 PRL 钱包。
+3. 核对矿池、账户和费率。快捷版的 **Extra config arguments** 已填 `--accept-dev-fee=0.5`。手填版需在同意费率后自行填写该参数，留空或重复填写都无法启动。
+4. 保存并应用到目标矿机。鱼池官方入口使用明文 TCP，挖矿账户名、矿工名和提交数据在网络中可见。请使用可信网络。K 池使用 TLS，两条线路不会自动互切。
 
 ## 3. 手动填写
 
-没有剪贴板导入入口时，可以手动创建飞行表。新建时将 Pool 选为 **Configure in miner**，Miner 选为 **Custom**。专用安装包以小写 `pearlzero-1.5.5.tar.gz` 结尾，普通 Linux 包和 ZIP 不能用于此处。
+没有剪贴板导入入口时，可以手动创建飞行表。新建时将 Pool 选为 **Configure in miner**，Miner 选为 **Custom**。专用安装包以小写 `pearlzero-1.5.6.tar.gz` 结尾，普通 Linux 包和 ZIP 不能用于此处。
 
 | 字段 | 填写内容 |
 | --- | --- |
 | Coin | `PRL` |
-| Wallet | 自己的 PRL 钱包 |
+| Wallet | 鱼池填挖矿账户名或子账户名，K 池填公开 PRL 地址或 ID |
 | Pool | `Configure in miner` |
 | Miner | `Custom` |
 | Miner name | `pearlzero` |
-| Installation URL | `https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/pearlzero-1.5.5.tar.gz` |
+| Installation URL | `https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/pearlzero-1.5.6.tar.gz` |
 | Hash algorithm | `pearlhash` |
 | Wallet and worker template | `%WAL%/%WORKER_NAME%` |
-| Pool URL | `stratum+ssl://prl.kryptex.network:8048` |
+| Pool URL | 鱼池 `stratum+tcp://pearl.f2pool.com:5500` 或 K 池 `stratum+ssl://prl.kryptex.network:8048`，只填一条 |
 | Pass | `x` |
 | Extra config arguments | 同意开发费后填写 `--accept-dev-fee=0.5` |
-| Flight Sheet Name | `PearlZero 1.5.5 PRL` |
+| Flight Sheet Name | `PearlZero 1.5.6 PRL` |
 
-矿工名使用 1 至 48 个英文字母、数字、点、下划线或短横线。这个版本的飞行表只接受上面的 Kryptex TLS 端点，不接受其他矿池、明文连接、脚本命令或额外钱包参数。
+矿工名使用 1 至 48 个英文字母、数字、点、下划线或短横线。鱼池账户栏支持 1 至 63 个英文字母、数字、下划线或短横线，首字符为字母或数字。保留 `%WAL%/%WORKER_NAME%` 中的斜杠。适配器只接受上表列出的两个入口。
 
 ## 4. 查看运行结果
 
-打开矿机控制台查看日志。用户会话出现 `Share accepted` 表示矿池已接收用户份额。`Pool authorized` 表示完成登录。带 `[dev fee]` 的日志属于独立开发费会话。
+本版已通过鱼池授权和 V3 任务接收检查。实际 HiveOS 面板和实卡提交仍待验证。打开矿机控制台查看日志。用户会话出现 `Share accepted` 表示矿池已接收用户份额。`Pool authorized` 表示完成登录。带 `[dev fee]` 的日志属于独立开发费会话。
 
 面板回传总算力、每卡算力、温度、风扇、PCI 总线号、运行时间及用户接收和拒绝数。开发费份额不计入用户份额。启动检查完成前，统计接口尚未开放。若已启用外部看门狗，请为启动验证和显卡初始化预留超过 180 秒的时间。
 
@@ -68,7 +69,7 @@ python3 -I -B -X utf8 ./launcher.py stats
 
 例如要将温度停止值设为 75°C，可以填写 `--accept-dev-fee=0.5 --temp-limit=75`。修改端口后查看本地统计请使用 `PEARL_PORT=新端口 python3 -I -B -X utf8 ./launcher.py stats`，把“新端口”换成实际数字。
 
-中转服务器须为每条连接独立透传到 `prl.kryptex.network:8048`，保留原始 TLS 数据流。用户和开发费会话分别验证矿池证书和账户，不能合并或修改收款地址。指定中转失败时不会回退到明文或绕开中转。
+`--relay` 仅对 K 池连接生效。选择鱼池时，用户直连鱼池，只有开发费连接使用中转。中转服务器须为每条连接独立透传到 `prl.kryptex.network:8048`，保留原始 TLS 数据流。所有 K 池会话独立验证证书和账户，不能合并或修改收款地址。指定中转失败时不会回退到明文或绕开中转。
 
 ## 5. 收费和停机规则
 

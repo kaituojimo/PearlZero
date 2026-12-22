@@ -1,5 +1,5 @@
 {
-  "name": "PearlZero 1.5.5 - PRL Kryptex - 0.5% dev fee",
+  "name": "PearlZero 1.5.6 - PRL Kryptex - 0.5% dev fee",
   "isFavorite": false,
   "items": [
     {
@@ -17,7 +17,7 @@
         "pass": "x",
         "miner": "pearlzero",
         "template": "%WAL%/%WORKER_NAME%",
-        "install_url": "https://github.com/kaituojimo/PearlZero/releases/download/v1.5.5/pearlzero-1.5.5.tar.gz",
+        "install_url": "https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/pearlzero-1.5.6.tar.gz",
         "user_config": ""
       },
       "pool_geo": []
