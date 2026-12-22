@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md) · [下载 v1.5.7](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.7) · [HiveOS 飞行表](HiveOS.md) · [实测记录](BENCHMARKS.md) · [反馈测试结果](https://github.com/kaituojimo/PearlZero/issues/new?template=field-report.yml)
 
-> **Mac 用户**　[下载 PearlZero Metal 预览版](https://github.com/kaituojimo/PearlZero/releases/tag/mac-preview-20261222) · [安装与实测](Mac.md)　适用于 Apple Silicon、macOS 27.0+。Mac mini M6 的 10 分钟离线平均算力为 **20.10 TH/s**。支持自检、跑分和限时矿池测试，暂不支持持续挖矿。下文的 NVIDIA 参数与开发费规则仅适用于 NVIDIA 版。
+> **Mac 用户**　[下载 PearlZero Metal v0.2.0](https://github.com/kaituojimo/PearlZero/releases/tag/mac-v0.2.0) · [安装与实测](Mac.md)　适用于 Apple Silicon、macOS 27.0+。用 `--mine` 持续挖矿，普通断线自动重连。Mac mini M6 的 60 秒离线平均算力为 **20.16 TH/s**。下文的 NVIDIA 参数与开发费规则仅适用于 NVIDIA 版。
 
 # PearlZero Miner — Pearl (PRL) NVIDIA GPU Miner
 

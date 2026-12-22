@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English** · [Download v1.5.7](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.7) · [HiveOS](#hiveos-flight-sheets) · [Test results](BENCHMARKS.md) · [Report a run](https://github.com/kaituojimo/PearlZero/issues/new?template=field-report.yml)
 
-> **On a Mac?** [Get the PearlZero Metal preview](https://github.com/kaituojimo/PearlZero/releases/tag/mac-preview-20261222) · [Setup and test results](Mac.md#english). The M6 Mac mini averaged **20.10 TH/s** over ten minutes offline. Requires Apple Silicon and macOS 27.0+. The preview supports benchmarks and a bounded pool test. The NVIDIA instructions and fee terms below apply only to the NVIDIA release.
+> **On a Mac?** [Get PearlZero Metal v0.2.0](https://github.com/kaituojimo/PearlZero/releases/tag/mac-v0.2.0) · [Setup and test results](Mac.md#english). Run `--mine` for continuous foreground mining with automatic reconnects. The M6 Mac mini averaged **20.16 TH/s** over 60 seconds offline. Requires Apple Silicon and macOS 27.0+. The NVIDIA instructions and fee terms below apply only to the NVIDIA release.
 
 # PearlZero Miner for Pearl (PRL)
 
