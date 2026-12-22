@@ -1,6 +1,8 @@
-# PearlZero 1.5.6
+# PearlZero Miner — Pearl (PRL) NVIDIA GPU Miner
 
-**用 NVIDIA 显卡挖 Pearl（PRL），可选鱼池 F2Pool 或 K 池 Kryptex。** Windows 支持按编号选卡，Linux、WSL2 和 HiveOS 支持 1 至 16 张兼容显卡混跑。已内置 CUDA 模块，无需单独安装 CUDA Toolkit。
+**珍珠币挖矿软件 · 0.5% 开发费上限 · 支持鱼池和 K 池**
+
+PearlZero 1.5.6 使用 PearlHash INT7 V3，支持 F2Pool 和 Kryptex。Windows 支持按编号选卡，Linux、WSL2 和 HiveOS 支持 1 至 16 张兼容显卡混跑。已内置 CUDA 模块，无需单独安装 CUDA Toolkit。
 
 [下载 v1.5.6](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.6) · [HiveOS 教程](HiveOS.md) · [开发费规则](#开发费如何计算) · [SHA-256](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/SHA256SUMS.txt)
 
