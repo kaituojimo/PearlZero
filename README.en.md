@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · **English** · [Download v1.5.7](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.7) · [HiveOS](#hiveos-flight-sheets) · [Test results](BENCHMARKS.md) · [Report a run](https://github.com/kaituojimo/PearlZero/issues/new?template=field-report.yml)
 
+> **On a Mac?** [Get the PearlZero Metal preview](https://github.com/kaituojimo/PearlZero/releases/tag/mac-preview-20261222) · [Setup and test results](Mac.md#english). The M6 Mac mini averaged **20.10 TH/s** over ten minutes offline. Requires Apple Silicon and macOS 27.0+. The preview supports benchmarks and a bounded pool test. The NVIDIA instructions and fee terms below apply only to the NVIDIA release.
+
 # PearlZero Miner for Pearl (PRL)
 
 Run PearlHash INT7 V3 on NVIDIA RTX 20, 30, 40 and 50 series GPUs. Choose F2Pool or Kryptex. The Windows launcher selects one GPU per session. Linux, WSL2 and HiveOS can run 1–16 compatible cards together, including mixed models.

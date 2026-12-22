@@ -20,14 +20,14 @@ body:
   - type: input
     id: hardware
     attributes:
-      label: "显卡型号、显存和数量 / GPU models, VRAM and count"
+      label: "显卡或 Apple 芯片、GPU 核数与内存 / GPU or Apple chip, cores and memory"
       placeholder: "RTX 5060 Ti 16 GB × 3"
     validations:
       required: true
   - type: input
     id: environment
     attributes:
-      label: "系统和 NVIDIA 驱动 / OS and NVIDIA driver"
+      label: "系统版本和驱动（如适用） / OS and driver if applicable"
       description: "请注明是否使用 WSL2 或 HiveOS。Include WSL2 or HiveOS if applicable."
     validations:
       required: true
@@ -36,6 +36,7 @@ body:
     attributes:
       label: "测试方式 / Test mode"
       options:
+        - "Mac 预览版 / Metal preview"
         - "离线自检 / Offline self-test"
         - "离线跑分 / Offline benchmark"
         - "鱼池 SSL / F2Pool 5520"
