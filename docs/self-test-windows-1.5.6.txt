@@ -1,0 +1,4 @@
+2026/12/22 14:01:19.515822 PearlZero 1.5.6 | Pearl INT7 V3 | profile 45 | development fee 0.5% on mining
+2026/12/22 14:01:19.523557 Offline mode. No pool connection.
+2026/12/22 14:01:19.780994 PASS: synthetic CPU/GPU match | V3 proof 1867089 bytes | SHA256 6e3048c6b4acf17ad9af6de6fbf2a225ae029748f96a62a9198feae0e1a5835f
+2026/12/22 14:01:19.780994 GPU 0 NVIDIA GeForce RTX 4070 Laptop GPU | SM89 embedded | profile=45 M=9600 N=81408 K=65536 rank=128 MAC/ticket=12582912 stripe=1908

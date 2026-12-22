@@ -1,0 +1,7 @@
+date_local,build,os,gpu_models,card_count,window,total_local_th_s,total_gpu_w,th_s_per_w
+2026-12-19,1.5.2,Linux,RTX 5060 Ti 8 GB,1,short acceptance run,100.76,99.6,1.012
+2026-12-19,1.5.2,Linux,RTX 5060 Ti 16 GB,3,short acceptance run,302.08,318.8,0.948
+2026-12-19,1.5.2,HiveOS,RTX 2060,8,short acceptance run,339.92,615.9,0.552
+2026-12-19,1.5.2,HiveOS,RTX 3080 Ti + 4070 Ti SUPER + 3060 Ti + 5070,4,short acceptance run,486.58,549.3,0.886
+2026-12-19,1.5.2,HiveOS,RTX 2060 x2 + 2060 SUPER x2 + 2070 SUPER + 3060 Ti x2,7,short acceptance run,354.86,551.3,0.644
+2026-12-21,1.5-F2Pool-4070M,Windows,RTX 4070 Laptop,1,63.05 seconds,36.227,24.94,1.452

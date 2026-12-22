@@ -1,10 +1,14 @@
+[![PearlZero Miner — NVIDIA GPU Miner for Pearl (PRL)](assets/pearlzero.png)](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.6)
+
+**简体中文** · [English](README.en.md) · [下载 v1.5.6](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.6) · [HiveOS 飞行表](HiveOS.md) · [实测记录](BENCHMARKS.md) · [反馈测试结果](https://github.com/kaituojimo/PearlZero/issues/new?template=field-report.yml)
+
 # PearlZero Miner — Pearl (PRL) NVIDIA GPU Miner
 
-**珍珠币挖矿软件 · 0.5% 开发费上限 · 支持鱼池和 K 池**
+**珍珠币 PRL 挖矿软件 · 支持鱼池和 K 池 · 每卡开发费上限 0.5%**
 
-PearlZero 1.5.6 使用 PearlHash INT7 V3，支持 F2Pool 和 Kryptex。Windows 支持按编号选卡，Linux、WSL2 和 HiveOS 支持 1 至 16 张兼容显卡混跑。已内置 CUDA 模块，无需单独安装 CUDA Toolkit。
+PearlZero 1.5.6 使用 PearlHash INT7 V3，支持 NVIDIA RTX 20、30、40、50 系显卡，可选鱼池（F2Pool）或 K 池（Kryptex）。Windows 按编号选单卡，Linux、WSL2 和 HiveOS 支持 1 至 16 张兼容显卡混跑。CUDA 模块已内置，无需单独安装 CUDA Toolkit。
 
-[下载 v1.5.6](https://github.com/kaituojimo/PearlZero/releases/tag/v1.5.6) · [HiveOS 教程](HiveOS.md) · [开发费规则](#开发费如何计算) · [SHA-256](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/SHA256SUMS.txt)
+**第一次用鱼池？** 在钱包栏填鱼池挖矿账户名或子账户名，矿工名单独填。Windows 先双击 `4-self-test.cmd`，确认 `PASS` 后再用 `6-test-f2pool.cmd` 测试。[查看 SHA-256](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/SHA256SUMS.txt) · [开发费规则](#开发费如何计算)
 
 > **开发费上限为每张卡总计算量的 0.5%。** 每完成 199 个用户计算单位，最多分配 1 个给开发者。离线自检和跑分免费。选择鱼池挖矿时，开发费仍通过独立的 Kryptex TLS 会话处理。启动前需连通开发费矿池并通过验证。仅在有权使用的设备上运行，挖矿会增加耗电和发热。
 
@@ -46,7 +50,13 @@ GitHub 自动生成的 Source code 只包含仓库文档和模板。运行程序
 
 以驱动报告的计算能力为准。Windows 启动器一次选择一张卡，Linux 和 HiveOS 可同时运行 1 至 16 张兼容卡。例如两张 3060、两张 5060 Ti 和一张 5080 可以直接共用一个包。每张卡启动时都做 CPU/GPU 一致性自检，未通过会停止。自检通过只代表计算结果匹配，实际算力和能效请在相同频率和功耗下测试，尤其是 20 系兼容模式。
 
-**本版验证范围**　已通过鱼池直连授权并收到 V3 任务，独立 K 池开发费预检通过。Windows 和 Linux 启动参数、HiveOS 飞行表及模拟混卡配置通过离线测试。尚未在本版验证实卡提交、实际 HiveOS 面板、长期有效算力或结算。
+## v1.5.6 验证记录
+
+Windows 版已在 **RTX 4070 Laptop** 上通过离线 CPU/GPU 一致性自检。鱼池直连已通过授权并收到 V3 任务，K 池独立开发费预检也已通过。Windows 和 Linux 启动参数、HiveOS 飞行表及模拟混卡配置已通过离线测试。尚未验证本版的实卡份额接收、HiveOS 实机面板、24 小时池端算力或结算。
+
+![Windows 离线自检日志节选，RTX 4070 Laptop 通过 CPU/GPU 一致性检查](assets/self-test.svg)
+
+[查看自检原始日志](docs/self-test-windows-1.5.6.txt) · [旧版显卡算力、功耗和能效对照](BENCHMARKS.md) · [提交你的实测数据](https://github.com/kaituojimo/PearlZero/issues/new?template=field-report.yml)
 
 ## 第一次运行
 
@@ -116,7 +126,7 @@ PEARL_WORKER=rig01 PEARL_TEMP_LIMIT=78 bash run.sh mine
 
 ## 开发费如何计算
 
-**0.5% 限制的是计算量。** ticket 是程序记录的计算单位，share 是满足矿池难度条件、可提交给矿池的份额。两者不能直接等同。实际接收份额和到账比例会波动。
+**每张卡的开发费上限为该卡总计算量的 0.5%。** ticket 是程序记录的计算单位，share 是满足矿池难度条件、可提交给矿池的份额。两者不能直接等同。实际接收份额和到账比例会波动。
 
 | 项目 | 规则 |
 | --- | --- |

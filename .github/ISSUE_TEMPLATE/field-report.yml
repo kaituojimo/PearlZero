@@ -1,0 +1,74 @@
+name: "显卡实测 / GPU test report"
+description: "提交离线自检、算力、功耗或矿池接收结果。Share an offline test or pool run."
+title: "[Test] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **这里的内容会公开。** 请删除账户、矿工名、钱包地址、IP 和所有凭据。请勿上传完整配置或未打码的截图。
+        **Reports are public.** Remove account and worker names, wallets, IPs and credentials. Never attach full configs or unredacted screenshots.
+
+        每次填写一组测试。未测的项目留空。
+        Use one report per run. Leave unmeasured values blank.
+  - type: input
+    id: version
+    attributes:
+      label: "PearlZero 版本 / Version"
+      placeholder: "v1.5.6"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: "显卡型号、显存和数量 / GPU models, VRAM and count"
+      placeholder: "RTX 5060 Ti 16 GB × 3"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: "系统和 NVIDIA 驱动 / OS and NVIDIA driver"
+      description: "请注明是否使用 WSL2 或 HiveOS。Include WSL2 or HiveOS if applicable."
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "测试方式 / Test mode"
+      options:
+        - "离线自检 / Offline self-test"
+        - "离线跑分 / Offline benchmark"
+        - "鱼池 / F2Pool"
+        - "K 池 / Kryptex"
+    validations:
+      required: true
+  - type: input
+    id: duration
+    attributes:
+      label: "采样时长 / Measurement duration"
+      placeholder: "90 s / 10 min / 24 h"
+  - type: input
+    id: local-rate
+    attributes:
+      label: "本地合计算力 / Total local hashrate (TH/s)"
+  - type: input
+    id: pool-rate
+    attributes:
+      label: "池端算力和统计时长 / Pool hashrate (TH/s) and averaging period"
+  - type: input
+    id: power
+    attributes:
+      label: "平均功耗 / Mean power (W)"
+      description: "注明是所有显卡合计还是整机插座读数。Specify GPU total or wall power."
+  - type: input
+    id: shares
+    attributes:
+      label: "用户份额接收数、拒绝数 / User shares accepted and rejected"
+      description: "排除开发费会话。Exclude developer shares."
+  - type: textarea
+    id: observations
+    attributes:
+      label: "测试结果 / Observations"
+      description: "简述自检结果、功耗限制、频率或错误提示。Describe the outcome, power limit, clocks or errors."
+    validations:
+      required: true

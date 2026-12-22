@@ -1,3 +1,5 @@
+[返回首页](README.md) · [English setup guide](README.en.md#hiveos-flight-sheets) · [测试记录](BENCHMARKS.md)
+
 # PearlZero 1.5.6 的 HiveOS 飞行表
 
 使用 HiveOS 的 Custom 矿工挖 Pearl（PRL）。选择鱼池或 K 池的模板，先核对钱包栏的内容。四份模板都使用同一个 [1.5.6 专用包](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/pearlzero-1.5.6.tar.gz)，可对照 [SHA-256 清单](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/SHA256SUMS.txt) 校验。
