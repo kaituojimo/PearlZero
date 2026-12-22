@@ -1,0 +1,26 @@
+{
+  "name": "PearlZero 1.5.7 - PRL F2Pool 鱼池 SSL 5520 - 0.5% dev fee",
+  "isFavorite": false,
+  "items": [
+    {
+      "coin": "PRL",
+      "pool_ssl": true,
+      "pool_urls": [
+        "nlb-isbz5jppxzbejb4z77.cn-chengdu.nlb.aliyuncsslb.com:5520"
+      ],
+      "dpool_ssl": false,
+      "miner": "custom",
+      "miner_alt": "pearlzero",
+      "miner_config": {
+        "url": "stratum+ssl://nlb-isbz5jppxzbejb4z77.cn-chengdu.nlb.aliyuncsslb.com:5520",
+        "algo": "pearlhash",
+        "pass": "x",
+        "miner": "pearlzero",
+        "template": "%WAL%/%WORKER_NAME%",
+        "install_url": "https://github.com/kaituojimo/PearlZero/releases/download/v1.5.7/pearlzero-1.5.7.tar.gz",
+        "user_config": ""
+      },
+      "pool_geo": []
+    }
+  ]
+}

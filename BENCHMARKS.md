@@ -2,6 +2,23 @@
 
 # PearlZero 测试记录 / Test results
 
+## 1.5.7 · 2026-12-22
+
+| 检查 / Check | 结果 / Result | 验证范围 / Scope |
+| --- | --- | --- |
+| Windows x64 · RTX 4070 Laptop | **PASS** | 离线 CPU/GPU 一致性与证明校验 / Offline CPU and GPU match, proof checked |
+| Linux x86-64 · RTX 5060 Ti | **PASS** | HiveOS 专用包离线自检，18 项适配器测试通过 / Packaged binary self-test and 18 offline adapter tests |
+| F2Pool SSL · 5520 | **TLS 1.3 · V3** | 两个节点指纹一致，域名连接通过授权并收到任务 / Matching leaf on both nodes, login and job received via hostname |
+| F2Pool TCP · 5500 | **V3** | 授权并收到任务 / Login and job received |
+| Kryptex | **PASS** | 独立开发费连接预检 / Separate fee preflight |
+| HiveOS | **Offline** | 六份模板、模拟混卡配置 / Six templates and simulated mixed GPUs |
+
+[Windows 自检日志 / Windows self-test](docs/self-test-windows-1.5.7.txt) · [发布包校验清单 / Checksums](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.7/SHA256SUMS.txt)
+
+本次实池检查只验证授权和任务接收，未提交份额。未测试真实 HiveOS 面板、长期有效算力或结算。
+
+The pool checks stopped at job delivery. Share acceptance, the live HiveOS dashboard, sustained pool-side rates and payouts remain unverified.
+
 ## 1.5.6 · 2026-12-22
 
 | 检查 / Check | 结果 / Result | 验证范围 / Scope |

@@ -1,13 +1,14 @@
 [返回首页](README.md) · [English setup guide](README.en.md#hiveos-flight-sheets) · [测试记录](BENCHMARKS.md)
 
-# PearlZero 1.5.6 的 HiveOS 飞行表
+# PearlZero 1.5.7 的 HiveOS 飞行表
 
-使用 HiveOS 的 Custom 矿工挖 Pearl（PRL）。选择鱼池或 K 池的模板，先核对钱包栏的内容。四份模板都使用同一个 [1.5.6 专用包](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/pearlzero-1.5.6.tar.gz)，可对照 [SHA-256 清单](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/SHA256SUMS.txt) 校验。
+使用 HiveOS 的 Custom 矿工挖 Pearl（PRL）。选择鱼池或 K 池的模板，先核对钱包栏的内容。六份模板都使用同一个 [1.5.7 专用包](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.7/pearlzero-1.5.7.tar.gz)，可对照 [SHA-256 清单](https://github.com/kaituojimo/PearlZero/releases/download/v1.5.7/SHA256SUMS.txt) 校验。
 
 | 矿池 | PRL 钱包地址栏 | 快捷版，已预填 0.5% 开发费确认 | 手填版 |
 | --- | --- | --- | --- |
-| 鱼池 F2Pool | 挖矿账户名或子账户名 | [复制鱼池 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/v1.5.6/pearlzero-flight-f2pool-quick.json) | [鱼池手填版](pearlzero-flight-f2pool.json) |
-| K 池 Kryptex | 公开 PRL 钱包地址或矿池 ID | [复制 K 池 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/v1.5.6/pearlzero-flight-quick.json) | [K 池手填版](pearlzero-flight.json) |
+| 鱼池 SSL 5520 | 挖矿账户名或子账户名 | [复制 SSL JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/v1.5.7/pearlzero-flight-f2pool-ssl-quick.json) | [SSL 手填版](pearlzero-flight-f2pool-ssl.json) |
+| 鱼池 TCP 5500 | 挖矿账户名或子账户名 | [复制鱼池 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/v1.5.7/pearlzero-flight-f2pool-quick.json) | [鱼池手填版](pearlzero-flight-f2pool.json) |
+| K 池 Kryptex | 公开 PRL 钱包地址或矿池 ID | [复制 K 池 JSON](https://raw.githubusercontent.com/kaituojimo/PearlZero/v1.5.7/pearlzero-flight-quick.json) | [K 池手填版](pearlzero-flight.json) |
 
 **开发费上限为每张卡总计算量的 0.5%。** 仅导入不会启动挖矿。应用快捷版即表示同意[收费和停机规则](#5-收费和停机规则)。选择鱼池时仍需连通独立的 K 池开发费服务。请勿在任何字段里填写登录密码、私钥或助记词。
 
@@ -15,18 +16,18 @@
 
 适用于 Linux x86-64 和 1 至 16 张兼容的 NVIDIA 显卡。需要 Bash、Python 3.7 或更新版本、可用的驱动和可读取的温度传感器。包内已集成 SM75、SM86、SM89 与 SM120 计算模块。20 系使用兼容模式。请先用 `nvidia-smi` 检查显卡和温度。
 
-升级时先备份旧飞行表和矿工目录内的自有文件。请使用新版模板，旧版 HiveOS 适配器无法识别鱼池地址。建议先试一台，不要让多个矿工同时占用同一张显卡。
+升级时先备份旧飞行表和矿工目录内的自有文件。请使用新版模板，旧版 HiveOS 适配器无法识别鱼池 SSL 5520 地址。建议先试一台，不要让多个矿工同时占用同一张显卡。
 
 ## 2. 导入飞行表
 
 1. 在 **Wallets** 里新建一个 PRL 钱包。使用鱼池时，地址栏只填自己的挖矿账户名或子账户名，例如 `example01`。矿工名取自 HiveOS 的机器名，例如 `rig01`，不要拼到账号后面。收款地址按[鱼池官方教程](https://f2pool.zendesk.com/hc/zh-cn/articles/59248379419417)在鱼池后台绑定。
 2. 复制上表中对应矿池的完整 JSON，在 **Flight Sheets → Import from Clipboard** 中粘贴并导入。选中上一步的 PRL 钱包。
 3. 核对矿池、账户和费率。快捷版的 **Extra config arguments** 已填 `--accept-dev-fee=0.5`。手填版需在同意费率后自行填写该参数，留空或重复填写都无法启动。
-4. 保存并应用到目标矿机。鱼池官方入口使用明文 TCP，挖矿账户名、矿工名和提交数据在网络中可见。请使用可信网络。K 池使用 TLS，两条线路不会自动互切。
+4. 保存并应用到目标矿机。鱼池 SSL 5520 使用固定证书。若选择鱼池明文 TCP 5500，挖矿账户名、矿工名和提交数据在网络中可见。请使用可信网络。K 池使用 TLS，各入口不会自动互切。
 
 ## 3. 手动填写
 
-没有剪贴板导入入口时，可以手动创建飞行表。新建时将 Pool 选为 **Configure in miner**，Miner 选为 **Custom**。专用安装包以小写 `pearlzero-1.5.6.tar.gz` 结尾，普通 Linux 包和 ZIP 不能用于此处。
+没有剪贴板导入入口时，可以手动创建飞行表。新建时将 Pool 选为 **Configure in miner**，Miner 选为 **Custom**。专用安装包以小写 `pearlzero-1.5.7.tar.gz` 结尾，普通 Linux 包和 ZIP 不能用于此处。
 
 | 字段 | 填写内容 |
 | --- | --- |
@@ -35,19 +36,21 @@
 | Pool | `Configure in miner` |
 | Miner | `Custom` |
 | Miner name | `pearlzero` |
-| Installation URL | `https://github.com/kaituojimo/PearlZero/releases/download/v1.5.6/pearlzero-1.5.6.tar.gz` |
+| Installation URL | `https://github.com/kaituojimo/PearlZero/releases/download/v1.5.7/pearlzero-1.5.7.tar.gz` |
 | Hash algorithm | `pearlhash` |
 | Wallet and worker template | `%WAL%/%WORKER_NAME%` |
-| Pool URL | 鱼池 `stratum+tcp://pearl.f2pool.com:5500` 或 K 池 `stratum+ssl://prl.kryptex.network:8048`，只填一条 |
+| Pool URL | 鱼池 SSL `stratum+ssl://nlb-isbz5jppxzbejb4z77.cn-chengdu.nlb.aliyuncsslb.com:5520`、鱼池 TCP `stratum+tcp://pearl.f2pool.com:5500` 或 K 池 `stratum+ssl://prl.kryptex.network:8048`，只填一条 |
 | Pass | `x` |
 | Extra config arguments | 同意开发费后填写 `--accept-dev-fee=0.5` |
-| Flight Sheet Name | `PearlZero 1.5.6 PRL` |
+| Flight Sheet Name | `PearlZero 1.5.7 PRL` |
 
-矿工名使用 1 至 48 个英文字母、数字、点、下划线或短横线。鱼池账户栏支持 1 至 63 个英文字母、数字、下划线或短横线，首字符为字母或数字。保留 `%WAL%/%WORKER_NAME%` 中的斜杠。适配器只接受上表列出的两个入口。
+矿工名使用 1 至 48 个英文字母、数字、点、下划线或短横线。鱼池账户栏支持 1 至 63 个英文字母、数字、下划线或短横线，首字符为字母或数字。保留 `%WAL%/%WORKER_NAME%` 中的斜杠。适配器只接受上表列出的三个入口。
+
+鱼池 SSL 5520 仅信任固定证书。发布时实测 SHA-256 为 `55ee9ac584005c148210a463d9b1ad8dfbadcdf66b12c5e71fe6d6acf5d64eab`。证书变化时连接会停止，请核实更新，程序不会自动切换至 TCP。
 
 ## 4. 查看运行结果
 
-本版已通过鱼池授权和 V3 任务接收检查。实际 HiveOS 面板和实卡提交仍待验证。打开矿机控制台查看日志。用户会话出现 `Share accepted` 表示矿池已接收用户份额。`Pool authorized` 表示完成登录。带 `[dev fee]` 的日志属于独立开发费会话。
+本版已通过鱼池 SSL 与 TCP 授权和 V3 任务接收检查。实际 HiveOS 面板和实卡提交仍待验证。打开矿机控制台查看日志。用户会话出现 `Share accepted` 表示矿池已接收用户份额。`Pool authorized` 表示完成登录。带 `[dev fee]` 的日志属于独立开发费会话。
 
 面板回传总算力、每卡算力、温度、风扇、PCI 总线号、运行时间及用户接收和拒绝数。开发费份额不计入用户份额。启动检查完成前，统计接口尚未开放。若已启用外部看门狗，请为启动验证和显卡初始化预留超过 180 秒的时间。
 

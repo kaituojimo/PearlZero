@@ -14,7 +14,7 @@ body:
     id: version
     attributes:
       label: "PearlZero 版本 / Version"
-      placeholder: "v1.5.6"
+      placeholder: "v1.5.7"
     validations:
       required: true
   - type: input
@@ -38,7 +38,8 @@ body:
       options:
         - "离线自检 / Offline self-test"
         - "离线跑分 / Offline benchmark"
-        - "鱼池 / F2Pool"
+        - "鱼池 SSL / F2Pool 5520"
+        - "鱼池 TCP / F2Pool 5500"
         - "K 池 / Kryptex"
     validations:
       required: true

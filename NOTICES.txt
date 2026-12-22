@@ -73,7 +73,7 @@ Linux CUDA loader uses github.com/ebitengine/purego v0.8.3 (Apache-2.0)
 Copyright The Ebitengine Authors
 License included in LICENSE-purego.txt.
 
-PearlZero 1.5.6 embedded CUDA modules
+PearlZero 1.5.7 embedded CUDA modules
 
 This distribution contains the built-in PearlZero profile 45 kernels
 compiled for NVIDIA SM75, SM86, SM89 and SM120 with NVRTC 12.8.

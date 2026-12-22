@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="338" viewBox="0 0 1200 338" role="img" aria-labelledby="title desc">
-<title id="title">PearlZero 1.5.6 • RTX 4070 Laptop • Windows self-test</title>
+<title id="title">PearlZero 1.5.7 • RTX 4070 Laptop • Windows self-test</title>
 <desc id="desc">Selected lines from the actual December 22 offline test. CPU and GPU results matched.</desc>
 <rect width="1200" height="338" rx="15" fill="#071723"/>
 <path d="M0 75 H1200" stroke="#294252" stroke-width="2"/>
 <g font-family="Consolas, SFMono-Regular, Liberation Mono, monospace" font-size="26" xml:space="preserve">
 <text x="40" y="47" fill="#9EBDCE" font-size="21">WINDOWS    /    OFFLINE SELF-TEST                                2026-12-22</text>
 <text x="40" y="112" fill="#7AE6F1" font-size="26">&gt; .\PearlZero.exe --self-test --gpu 0</text>
-<text x="40" y="167" fill="#EBF3FA" font-size="26">PearlZero 1.5.6 | Pearl INT7 V3</text>
+<text x="40" y="167" fill="#EBF3FA" font-size="26">PearlZero 1.5.7 | Pearl INT7 V3</text>
 <text x="40" y="207" fill="#EBF3FA" font-size="26">Offline mode. No pool connection.</text>
 <text x="40" y="247" fill="#76EDD1" font-size="26">PASS: synthetic CPU/GPU match | V3 proof 1867089 bytes</text>
 <text x="40" y="287" fill="#EBF3FA" font-size="26">GPU 0 NVIDIA GeForce RTX 4070 Laptop GPU | SM89 embedded</text>
