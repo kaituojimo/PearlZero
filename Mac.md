@@ -1,8 +1,14 @@
-# PearlZero Metal · Mac v0.2.0 持续挖矿版
+# PearlZero Metal · Mac v0.3.0 · 鱼池 SSL 5520 与命令行配置
 
-[下载 Apple Silicon 版 ZIP](https://github.com/kaituojimo/PearlZero/releases/download/mac-v0.2.0/PearlZero-Metal-0.2.0-macOS-arm64.zip) · [校验文件](https://github.com/kaituojimo/PearlZero/releases/download/mac-v0.2.0/PearlZero-Metal-0.2.0-macOS-arm64.zip.sha256) · [发布记录](https://github.com/kaituojimo/PearlZero/releases/tag/mac-v0.2.0) · [English](#english)
+[下载 Apple Silicon 版 ZIP](https://github.com/kaituojimo/PearlZero/releases/download/mac-v0.3.0/PearlZero-Metal-0.3.0-macOS-arm64.zip) · [校验文件](https://github.com/kaituojimo/PearlZero/releases/download/mac-v0.3.0/PearlZero-Metal-0.3.0-macOS-arm64.zip.sha256) · [发布记录](https://github.com/kaituojimo/PearlZero/releases/tag/mac-v0.3.0) · [English](#english)
 
-**已有配置的用户**　将新版解压到新目录，复制自己原有的 `pool.local.json` 到该目录，执行 `chmod 600 pool.local.json` 后运行 `./pearlzero-metal --mine`。程序从当前工作目录读取 `pool.local.json`。按 **Control+C** 停止。升级前请先停止同一台机器上的旧进程。
+**鱼池快速启动**　自检通过后，在程序所在目录执行下面的命令。把 `YOUR_F2POOL_ACCOUNT` 换成你的鱼池挖矿账户名，`mac01` 换成自己的矿工名。按 **Control+C** 停止。
+
+```sh
+./pearlzero-metal --mine --pool f2pool-ssl --wallet YOUR_F2POOL_ACCOUNT --worker mac01
+```
+
+**已有配置的用户**　升级前先停止旧进程。将新版解压到新目录，复制自己原有的 `pool.local.json` 到该目录，执行 `chmod 600 pool.local.json` 后运行 `./pearlzero-metal --mine`。下表中的联网命令也可以附上完整的三项连接参数。
 
 **首次使用**　先完成离线自检，再按下文配置矿池。持续挖矿必须显式传入 `--mine`，不加参数只显示帮助。程序在前台运行，不安装服务，也不设置开机启动。Mac 版未集成开发费会话。
 
@@ -26,12 +32,12 @@
 
 ```sh
 cd ~/Downloads
-shasum -a 256 -c PearlZero-Metal-0.2.0-macOS-arm64.zip.sha256
+shasum -a 256 -c PearlZero-Metal-0.3.0-macOS-arm64.zip.sha256
 ```
 
 ```sh
-unzip PearlZero-Metal-0.2.0-macOS-arm64.zip
-cd PearlZero-Metal-0.2.0-macOS-arm64
+unzip PearlZero-Metal-0.3.0-macOS-arm64.zip
+cd PearlZero-Metal-0.3.0-macOS-arm64
 shasum -a 256 -c SHA256SUMS.txt
 ./pearlzero-metal --self-test
 ```
@@ -50,25 +56,60 @@ shasum -a 256 -c SHA256SUMS.txt
 
 `--eco` 仅调整本进程的调度优先级。GPU 仍可能接近满载。请在有权使用的设备上测试，留意发热和电量。
 
-## 配置矿池
+## 用一条命令指定矿池与收款账户
 
-以下采用 [Kryptex PRL 的 TLS 入口](https://pool.kryptex.com/en/articles/how-to-mine-pearl-en)。在解压目录复制模板并编辑自己的配置。已有配置时保留原文件。
+在程序所在目录执行。把命令里的占位文字换成自己的信息。三项参数 `--pool`、`--wallet`、`--worker` 一起提供时，程序只使用这组参数，矿池口令默认为 `x`，不会读取或改写 `pool.local.json`。只提供其中一两项会报错。命令可能出现在终端历史记录和进程列表里。请勿输入登录密码、私钥或助记词。
+
+### 鱼池 F2Pool 大陆 SSL 5520
+
+`--wallet` 填**鱼池挖矿账户名或子账户名**，`--worker` 单独填矿工名。收款地址在鱼池后台绑定。参见[鱼池 PRL 教程](https://f2pool.zendesk.com/hc/zh-cn/articles/59248379419417)。
 
 ```sh
+./pearlzero-metal --mine --pool f2pool-ssl --wallet YOUR_F2POOL_ACCOUNT --worker mac01
+```
+
+`f2pool-ssl` 等价于下面的完整地址。
+
+```sh
+./pearlzero-metal --mine --pool stratum+ssl://nlb-isbz5jppxzbejb4z77.cn-chengdu.nlb.aliyuncsslb.com:5520 --wallet YOUR_F2POOL_ACCOUNT --worker mac01
+```
+
+该地址由鱼池官方 Bot 提供。仅此入口使用随程序分发的固定证书，校验失败时停止连接。程序不会切换到明文连接。已在 M6 上完成 TLS 握手。以下 SHA-256 指纹来自连接实测，未获鱼池单独确认。
+
+```text
+55ee9ac584005c148210a463d9b1ad8dfbadcdf66b12c5e71fe6d6acf5d64eab
+```
+
+### K 池 Kryptex SSL 8048
+
+`--wallet` 填自己的**公开 PRL 收款地址**。参见 [Kryptex PRL 教程](https://pool.kryptex.com/en/articles/how-to-mine-pearl-en)。
+
+```sh
+./pearlzero-metal --mine --pool stratum+ssl://prl.kryptex.network:8048 --wallet YOUR_PUBLIC_PRL_ADDRESS --worker mac01
+```
+
+两组命令都可以加 `--eco` 降低调度优先级。首次试挖可把 `--mine` 换成 `--test-pool`。看到 `F2Pool 5520 TLS verified` 说明证书校验通过，`Pool authorized` 表示登录成功，`Share accepted` 才表示矿池接收了一份提交。
+
+## 沿用配置文件
+
+省略上述三项参数时，程序从当前目录读取 `pool.local.json`。已有配置可直接运行 `./pearlzero-metal --mine`。初次使用可以选择其中一份示例。两种方式都保留现有文件。
+
+```sh
+# 鱼池
+cp -n pool.f2pool.example.json pool.local.json
+```
+
+```sh
+# K 池
 cp -n pool.example.json pool.local.json
+```
+
+```sh
 chmod 600 pool.local.json
 nano pool.local.json
 ```
 
-将 `Wallet` 的占位文字换成自己的公开 PRL 收款地址，`Worker` 填一个便于识别的矿工名。保存退出。请使用本机普通文件，权限必须是 `0600`。切勿填写登录密码、私钥或助记词，也不要分享 `pool.local.json`。
-
-先试挖，确认配置正确后再启动持续模式。以下两条命令分开运行。
-
-```sh
-./pearlzero-metal --test-pool
-```
-
-`Pool authorized` 表示登录成功，`Share accepted` 表示矿池确认接收了一份提交。试挖超时未收到回执时，请先检查是否有 V3 任务和本地算力。单次试挖未出份额不能用来判断长期表现。
+替换 `Wallet` 占位文字，按需修改 `Worker`。必须使用权限为 `0600` 的普通文件。请妥善保管此文件。要为矿池设置自定义矿工口令，可在配置文件中增加 `Password` 字段。
 
 ```sh
 ./pearlzero-metal --mine
@@ -78,22 +119,27 @@ nano pool.local.json
 
 按 **Control+C** 正常退出。连接认证失败、TLS 证书校验失败、矿池重定向、硬件计算异常或温度与内存压力保护可能导致停机。遇到错误先核对系统时间、配置、网络与散热，避免反复重启。仅在获准使用的设备上运行。
 
-本版未移植 NVIDIA 版的鱼池 SSL 5520 固定证书配置。请勿套用 Windows 或 Linux 的启动参数。
-
-## v0.2.0 验证记录
+## v0.3.0 验证记录
 
 Mac mini M6，12 核 GPU、16 GB 统一内存，macOS 27.0。
 
-- 新版单 GPU `--eco` 离线复测用时 60.049 秒，完成 96,192,000 个 ticket，端到端 **20.16 TH/s**。计量方式为完成票数 × 12,582,912 MAC ÷ 实际秒数 ÷ 10¹²。
-- 使用本机模拟矿池测试 `--mine --eco`，记录 3 份接收、1 份拒绝、1 次断线重连，按 Control+C 后正常退出。限时模式首份确认后退出。上述回执均由测试程序模拟。
-- 本次未进行真实矿池长时间挖矿、收益或功耗验证。前一版的 [10 分钟离线测量](https://github.com/kaituojimo/PearlZero/blob/mac-preview-20261222/Mac.md) 仅供参考。
+- 新版单 GPU `--eco` 离线复测用时 60.030 秒，完成 96,192,000 个 ticket，端到端 **20.16 TH/s**。计量方式为完成票数 × 12,582,912 MAC ÷ 实际秒数 ÷ 10¹²。
+- 使用本机模拟矿池核对命令行和配置文件的登录参数。测试 `--mine --eco`，记录 3 份接收、1 份拒绝、1 次断线重连，按 Control+C 后正常退出。限时模式首份确认后退出。上述回执均由测试程序模拟。
+- 本次未进行真实矿池长时间挖矿、收益或功耗验证。预览版的 [10 分钟离线测量](https://github.com/kaituojimo/PearlZero/blob/mac-preview-20261222/Mac.md) 仅供参考。
 
 ## English
 
-**PearlZero Metal v0.2.0 adds continuous foreground mining.** Requires an Apple Silicon Mac running macOS 27.0 or later. Tested on an M6 Mac mini. The executable is ad hoc signed and has no Apple notarization. Verify the ZIP and its contents before use. See [Apple's guidance](https://support.apple.com/en-us/102445).
+**PearlZero Metal v0.3.0 supports F2Pool SSL 5520 and command-line pool settings.** Requires Apple Silicon and macOS 27.0 or later. Tested on an M6 Mac mini. The executable is ad hoc signed and has no Apple notarization. Verify the ZIP and run `./pearlzero-metal --self-test`. See [Apple's guidance](https://support.apple.com/en-us/102445).
 
-Run `./pearlzero-metal --self-test`. Copy `pool.example.json` to `pool.local.json`, set permissions with `chmod 600 pool.local.json`, then enter your public PRL address and worker name. Keep this file private. Never enter a login password, private key or seed phrase.
+Choose one command. Replace the placeholder with your F2Pool mining account or a public PRL payout address for Kryptex. Keep the worker name separate.
 
-Run `./pearlzero-metal --mine` or `./pearlzero-metal --eco --mine` in that directory. Keep the terminal open. Press Control+C to stop. Routine disconnects trigger a retry after five seconds. Authorization errors, certificate failures and thermal pressure can stop the miner. The optional `--test-pool` mode still stops after one accepted share or ten minutes.
+```sh
+./pearlzero-metal --mine --pool f2pool-ssl --wallet YOUR_F2POOL_ACCOUNT --worker mac01
+./pearlzero-metal --mine --pool stratum+ssl://prl.kryptex.network:8048 --wallet YOUR_PUBLIC_PRL_ADDRESS --worker mac01
+```
 
-The M6 averaged 20.16 TH/s over a 60-second offline benchmark. Share handling and reconnects were tested with a local simulated pool. Live pool performance and payouts are unverified. No developer-fee session or F2Pool 5520 pin is included in this Mac build.
+The three flags must be used together. They bypass the local file and use the default worker password `x`. Command-line values can appear in shell history and process listings. Never enter a login password, private key or seed phrase.
+
+To use a local file instead, copy `pool.f2pool.example.json` or `pool.example.json` to `pool.local.json` in the working directory. Set permissions with `chmod 600 pool.local.json`, edit the wallet and worker fields, then run `./pearlzero-metal --mine`. Keep the terminal open. Press Control+C to stop. Add `--eco` for lower scheduling priority. Replace `--mine` with `--test-pool` to stop after the first accepted share or ten minutes.
+
+The F2Pool alias uses the exact pinned endpoint shown above. The certificate fingerprint was observed during testing. It has no independent confirmation from the pool. An unexpected certificate stops the connection. The M6 completed the 5520 TLS handshake and averaged 20.16 TH/s in a separate 60-second offline benchmark. Authorization, submissions and reconnects were tested with a simulated pool. No live mining or payout was verified. This Mac build has no developer-fee session.
